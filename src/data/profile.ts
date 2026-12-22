@@ -10,6 +10,29 @@ export const profile: Profile = {
   heroStatement:
     'I build intelligent systems and digital experiences at the intersection of technology, automation and human creativity.',
   introQuote: "I BUILD WHAT DOESN'T EXIST YET.",
+  identity: {
+    introLine: 'ONE MIND. TWO DIMENSIONS.',
+    roles: 'AI ENGINEER / SOFTWARE DEVELOPER / WRITER',
+    duality: 'CREATOR × ENGINEER',
+    statement:
+      "I turn ideas into intelligent systems, digital experiences and things that didn't exist before.",
+    supporting:
+      'Exploring the intersection of artificial intelligence, software engineering, automation, communication and human creativity.',
+    creator: { label: 'CREATOR', tagline: 'Ideas, stories, imagination and expression.' },
+    engineer: { label: 'ENGINEER', tagline: 'Intelligence, systems, code and automation.' },
+    scrollCue: 'EXPLORE THE MIND',
+    portrait: {
+      src: '/images/portrait.jpg',
+      alt: 'Gavin Chesebe outdoors, adjusting his sunglasses, wearing a black blazer over a white t-shirt.',
+    },
+    codeFragments: [
+      'def build(idea):',
+      '  return system(idea)',
+      '',
+      'webhook -> agent',
+      'POST /api/assistant',
+    ],
+  },
   siteUrl: 'https://gavinchesebe.vercel.app',
   email: 'gavinchesebe2005@gmail.com',
   github: {

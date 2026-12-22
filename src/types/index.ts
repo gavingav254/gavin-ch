@@ -125,6 +125,19 @@ export interface SocialLink {
   url: string;
 }
 
+export interface IdentityProfile {
+  introLine: string;
+  roles: string;
+  duality: string;
+  statement: string;
+  supporting: string;
+  creator: { label: string; tagline: string };
+  engineer: { label: string; tagline: string };
+  scrollCue: string;
+  portrait: { src: string; alt: string };
+  codeFragments: string[];
+}
+
 export interface Profile {
   brand: string;
   fullName: string;
@@ -133,6 +146,7 @@ export interface Profile {
   coreStatement: string;
   heroStatement: string;
   introQuote: string;
+  identity: IdentityProfile;
   siteUrl: string;
   email: string;
   github: SocialLink;

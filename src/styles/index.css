@@ -164,6 +164,182 @@
   border-right: 1px solid;
 }
 
+/* Split-identity portrait: one photograph, two treatments, one moving boundary */
+.portrait-frame {
+  --split: 50%;
+  --dissolve: 0;
+  --compute: 0;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  touch-action: pan-y;
+}
+
+.portrait-scale {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.portrait-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.portrait-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: calc(1 - var(--compute) * 0.86);
+}
+
+.portrait-creator .portrait-photo {
+  filter: saturate(1.28) contrast(1.06) hue-rotate(-8deg);
+}
+
+.portrait-engineer {
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.portrait-engineer .portrait-photo {
+  filter: grayscale(1) contrast(1.2) brightness(0.95);
+}
+
+.portrait-tint {
+  position: absolute;
+  inset: 0;
+}
+
+.portrait-tint-warm {
+  background: radial-gradient(70% 60% at 28% 32%, rgba(255, 186, 120, 0.5), transparent 72%);
+  mix-blend-mode: soft-light;
+  opacity: calc(1 - var(--dissolve) * 0.8);
+}
+
+.portrait-tint-cool {
+  background: linear-gradient(140deg, rgba(59, 130, 246, 0.78), rgba(139, 92, 246, 0.72));
+  mix-blend-mode: color;
+  opacity: calc(0.9 - var(--compute) * 0.5);
+}
+
+.portrait-paint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  opacity: calc(0.72 - var(--dissolve) * 0.72);
+}
+
+.portrait-paper {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.92 0 0 0 0 0.89 0 0 0 0 0.84 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: calc(0.24 - var(--dissolve) * 0.12);
+}
+
+.portrait-grid {
+  position: absolute;
+  inset: 0;
+  background-size: 26px 26px;
+  background-image:
+    linear-gradient(to right, rgba(147, 197, 253, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.24) 1px, transparent 1px);
+  mix-blend-mode: screen;
+  opacity: calc(0.5 + var(--compute) * 0.5);
+}
+
+.portrait-neural {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  opacity: calc(0.45 + var(--compute) * 0.5);
+}
+
+.portrait-code {
+  position: absolute;
+  right: 6%;
+  top: 7%;
+  width: 50%;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  text-align: right;
+  color: rgba(191, 219, 254, 0.9);
+  opacity: calc(0.4 + var(--compute) * 0.5);
+}
+
+.portrait-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(72% 66% at 50% 44%, transparent 38%, rgba(8, 10, 13, 0.5) 72%, rgba(8, 10, 13, 0.9) 100%),
+    linear-gradient(to bottom, rgba(8, 10, 13, 0.62), transparent 32%, transparent 62%, rgba(8, 10, 13, 0.85));
+  pointer-events: none;
+}
+
+.portrait-compute {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(96, 165, 250, 0.18) 1px, transparent 1px) 0 0 / 30px 30px,
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.18) 1px, transparent 1px) 0 0 / 30px 30px,
+    radial-gradient(60% 60% at 60% 40%, rgba(37, 99, 235, 0.35), transparent 72%);
+  mix-blend-mode: screen;
+  opacity: var(--compute);
+  pointer-events: none;
+}
+
+.portrait-boundary {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(231, 233, 237, 0.85) 18%,
+    rgba(231, 233, 237, 0.85) 82%,
+    transparent
+  );
+  box-shadow: 0 0 18px rgba(96, 165, 250, 0.55);
+  pointer-events: none;
+}
+
+.portrait-boundary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background-color: var(--color-soft);
+}
+
+.portrait-range {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  width: min(80%, 18rem);
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.portrait-frame:focus-within .portrait-range {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

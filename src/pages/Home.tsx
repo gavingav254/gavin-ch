@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Hero } from '@/sections/Hero/Hero';
+import { SplitIdentityHero } from '@/sections/Hero/SplitIdentityHero';
 import { About } from '@/sections/About/About';
 import { Capabilities } from '@/sections/Capabilities/Capabilities';
 import { Projects } from '@/sections/Projects/Projects';
@@ -32,7 +32,7 @@ export function Home() {
 
   return (
     <>
-      <Hero />
+      <SplitIdentityHero />
       <About />
       <Capabilities />
       <Projects />
